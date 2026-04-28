@@ -60,4 +60,10 @@ export class TasksController {
   remove(@Param('id') id: string) {
     return this.tasksService.remove(id);
   }
+
+  @Get('inativas')
+  @ApiOperation({ summary: 'Buscar tarefas inativas' })
+  buscarInativas() {
+    return this.tasksService.buscarInativas();
+  }
 }

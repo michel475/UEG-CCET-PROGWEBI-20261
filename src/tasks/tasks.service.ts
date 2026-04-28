@@ -53,4 +53,10 @@ export class TasksService {
       throw new NotFoundException(`Tarefa com ID "${id}" não encontrada.`);
     }
   }
+
+  async buscarInativas():Promise<Task[]> {
+    const result = await this.taskRepository.findBy({completed: true})
+    console.log(result);
+    return result;
+  }
 }
