@@ -60,4 +60,12 @@ export class TasksController {
   remove(@Param('id') id: string) {
     return this.tasksService.remove(id);
   }
+
+  @Get('/t/inativas')
+  @ApiOperation({ summary: 'Listando tarefas inativas' })
+  async inativas() {
+    const v = await this.tasksService.inativas();
+    console.log(v);
+    return v;
+  }
 }
